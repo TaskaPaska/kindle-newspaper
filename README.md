@@ -15,6 +15,18 @@ uv sync
 uv run kindle-newspaper --help
 ```
 
+## Feeds
+
+`feeds.yaml` lists categories, their feeds and article caps (`cap` per category,
+`global_cap` per issue). To check that every feed responds:
+
+```sh
+uv run kindle-newspaper fetch
+```
+
+It prints how many entries each category got and any feed that failed. A broken
+feed never stops the others.
+
 ## Checks
 
 ```sh
