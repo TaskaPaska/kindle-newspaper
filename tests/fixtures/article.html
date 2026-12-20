@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><title>Postgres 19 ships faster vacuum</title></head>
+<body>
+<nav><a href="/">Home</a> | <a href="/news">News</a> | <a href="/about">About</a></nav>
+<div class="ad">Buy our course today!</div>
+<article>
+<h1>Postgres 19 ships faster vacuum</h1>
+<p>The Postgres team released version 19 this week. The headline change is a rewritten
+vacuum process that cleans up dead rows in large tables much faster than before, with far
+less impact on queries that run at the same time.</p>
+<p>Benchmarks from the release notes show vacuum on a 500 GB table finishing in about a
+third of the previous time. Index maintenance is also smarter: indexes that have not
+changed since the last run are skipped entirely.</p>
+<p>Upgrading is the usual pg_upgrade flow. Extensions built for version 18 need a rebuild,
+and the team recommends testing replication setups in staging first.</p>
+</article>
+<section class="comments"><h2>Comments</h2><p>First! This is terrible, everything was better before.</p></section>
+<footer>Copyright Example News. All rights reserved.</footer>
+</body>
+</html>
