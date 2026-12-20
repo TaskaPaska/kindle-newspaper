@@ -27,6 +27,20 @@ uv run kindle-newspaper fetch
 It prints how many entries each category got and any feed that failed. A broken
 feed never stops the others.
 
+## Full text and dedup
+
+```sh
+uv run kindle-newspaper collect
+```
+
+Fetches the feeds, downloads each new article page and keeps only the main text
+(trafilatura, no menus, ads or comments). If a page can't be read, the feed summary
+is used when it's long enough. Prints new articles per category and what was skipped.
+
+`data/kindle.db` (SQLite) remembers delivered articles by normalized URL and by a
+hash of the text, so the same story never shows up twice, even under another URL.
+`collect` only reads it: articles are marked as delivered once an issue is sent.
+
 ## Checks
 
 ```sh
