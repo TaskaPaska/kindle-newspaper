@@ -14,3 +14,10 @@ def test_version(capsys):
         main(["--version"])
     assert exc.value.code == 0
     assert __version__ in capsys.readouterr().out
+
+
+def test_fetch_reports_bad_config(tmp_path, capsys):
+    bad = tmp_path / "feeds.yaml"
+    bad.write_text("global_cap: 0\ncategories: []\n")
+    assert main(["fetch", "--feeds", str(bad)]) == 2
+    assert "global_cap" in capsys.readouterr().out

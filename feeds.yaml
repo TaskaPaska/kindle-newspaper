@@ -1,0 +1,51 @@
+# Categories and feeds for the daily issue.
+# cap: max articles from a category per issue. global_cap: max per issue overall.
+# optional: true means the section can be dropped first when the issue is full.
+#
+# Starter feeds only. The full Reddit/YouTube list comes in k-8 and the Georgia
+# sources in k-8b, after Anastasia approves them in INBOX.
+
+global_cap: 20
+
+categories:
+  - id: software-dev
+    name: Software development
+    cap: 4
+    feeds:
+      - name: r/programming
+        url: https://www.reddit.com/r/programming/top/.rss?t=day
+
+  - id: technology
+    name: Technology
+    cap: 4
+    feeds:
+      - name: r/technology
+        url: https://www.reddit.com/r/technology/top/.rss?t=day
+
+  - id: economics
+    name: Economics
+    cap: 3
+    feeds:
+      - name: r/Economics
+        url: https://www.reddit.com/r/Economics/top/.rss?t=day
+
+  - id: weight-training
+    name: Weight training
+    cap: 3
+    feeds: []
+
+  - id: gaming
+    name: Gaming
+    cap: 3
+    feeds: []
+
+  - id: fashion
+    name: Fashion
+    cap: 2
+    optional: true
+    feeds: []
+
+  - id: georgia
+    name: Georgia
+    cap: 3
+    feeds: []

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Example Tech Blog</title>
+    <link>https://example.com/</link>
+    <description>Fixture feed</description>
+    <item>
+      <title>First post</title>
+      <link>https://example.com/first</link>
+      <description>Summary of the first post.</description>
+      <pubDate>Thu, 17 Dec 2026 06:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Second post without date</title>
+      <link>https://example.com/second</link>
+    </item>
+    <item>
+      <title>No link, skipped</title>
+    </item>
+  </channel>
+</rss>

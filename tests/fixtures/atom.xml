@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>top scoring links : programming</title>
+  <id>https://www.reddit.com/r/programming/top/.rss?t=day</id>
+  <updated>2026-12-17T08:00:00+00:00</updated>
+  <entry>
+    <title>Reddit-style Atom entry</title>
+    <link href="https://www.reddit.com/r/programming/comments/abc123/example/"/>
+    <id>t3_abc123</id>
+    <updated>2026-12-17T07:15:00+00:00</updated>
+    <content type="html">&lt;p&gt;Body&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>   </title>
+    <link href="https://www.reddit.com/r/programming/comments/def456/blank/"/>
+    <id>t3_def456</id>
+    <updated>2026-12-17T07:00:00+00:00</updated>
+  </entry>
+</feed>
