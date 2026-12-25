@@ -21,3 +21,18 @@ def test_fetch_reports_bad_config(tmp_path, capsys):
     bad.write_text("global_cap: 0\ncategories: []\n")
     assert main(["fetch", "--feeds", str(bad)]) == 2
     assert "global_cap" in capsys.readouterr().out
+
+
+def test_collect_reports_bad_config(tmp_path, capsys):
+    bad = tmp_path / "feeds.yaml"
+    bad.write_text("categories: []\n")
+    assert main(["collect", "--feeds", str(bad), "--db", str(tmp_path / "k.db")]) == 2
+    assert "global_cap" in capsys.readouterr().out
+
+
+def test_collect_with_no_feeds(tmp_path, capsys):
+    feeds = tmp_path / "feeds.yaml"
+    feeds.write_text("global_cap: 5\ncategories:\n  - {id: tech, name: Tech, cap: 2}\n")
+    assert main(["collect", "--feeds", str(feeds), "--db", str(tmp_path / "k.db")]) == 0
+    assert "tech: 0 new articles" in capsys.readouterr().out
+    assert (tmp_path / "k.db").exists()
