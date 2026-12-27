@@ -41,6 +41,19 @@ is used when it's long enough. Prints new articles per category and what was ski
 hash of the text, so the same story never shows up twice, even under another URL.
 `collect` only reads it: articles are marked as delivered once an issue is sent.
 
+## Selection
+
+`collect` also picks today's issue and prints how many articles each category got.
+
+- Window: the issue closes at `cutoff` (05:00 Tbilisi time by default). Articles
+  published after it wait for the next issue; articles older than `max_age_hours`
+  are dropped. Articles without a date are kept.
+- Caps: at most `cap` articles per category, `global_cap` per issue. When the issue
+  is full, categories take turns so each keeps a share. `optional: true` categories
+  only get what's left.
+- Order: categories as listed in `feeds.yaml`. Inside a category the feeds take
+  turns, each in its own order (Reddit top feeds are sorted by score).
+
 ## Checks
 
 ```sh

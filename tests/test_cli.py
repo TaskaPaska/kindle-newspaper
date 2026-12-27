@@ -34,5 +34,7 @@ def test_collect_with_no_feeds(tmp_path, capsys):
     feeds = tmp_path / "feeds.yaml"
     feeds.write_text("global_cap: 5\ncategories:\n  - {id: tech, name: Tech, cap: 2}\n")
     assert main(["collect", "--feeds", str(feeds), "--db", str(tmp_path / "k.db")]) == 0
-    assert "tech: 0 new articles" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "tech: 0 new articles, 0 selected" in out
+    assert ": 0 articles" in out
     assert (tmp_path / "k.db").exists()
