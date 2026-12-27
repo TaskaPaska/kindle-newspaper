@@ -7,6 +7,12 @@
 
 global_cap: 20
 
+# Each issue closes at cutoff (local time in timezone). Articles published later
+# wait for the next issue; older than max_age_hours before the cutoff are dropped.
+cutoff: "05:00"
+timezone: Asia/Tbilisi
+max_age_hours: 48
+
 categories:
   - id: software-dev
     name: Software development

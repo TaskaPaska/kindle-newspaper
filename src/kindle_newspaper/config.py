@@ -1,9 +1,18 @@
 """Load and validate feeds.yaml."""
 
+from datetime import time
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
 
 DEFAULT_FEEDS_PATH = Path("feeds.yaml")
 
@@ -33,7 +42,28 @@ class FeedsConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     global_cap: int = Field(ge=1, description="Max articles per issue across all categories")
+    cutoff: time = Field(
+        default=time(5, 0),
+        description="Local time each issue closes; later articles wait for the next issue",
+    )
+    timezone: str = "Asia/Tbilisi"
+    max_age_hours: int = Field(
+        default=48, ge=1, description="Articles published longer ago than this are dropped"
+    )
     categories: list[Category]
+
+    @field_validator("timezone")
+    @classmethod
+    def _known_timezone(cls, value: str) -> str:
+        try:
+            ZoneInfo(value)
+        except (ZoneInfoNotFoundError, ValueError) as e:
+            raise ValueError(f"unknown timezone: {value}") from e
+        return value
+
+    @property
+    def tz(self) -> ZoneInfo:
+        return ZoneInfo(self.timezone)
 
     @model_validator(mode="after")
     def _unique_ids(self) -> "FeedsConfig":

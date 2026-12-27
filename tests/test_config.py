@@ -68,3 +68,31 @@ def test_duplicate_category_ids(tmp_path):
     text = VALID + "  - id: tech\n    name: Again\n    cap: 1\n"
     with pytest.raises(ConfigError, match="duplicate category id: tech"):
         load_config(write(tmp_path, text))
+
+
+def test_cutoff_defaults(tmp_path):
+    config = load_config(write(tmp_path, VALID))
+    assert config.cutoff.hour == 5 and config.cutoff.minute == 0
+    assert config.timezone == "Asia/Tbilisi"
+    assert config.max_age_hours == 48
+
+
+def test_cutoff_settings(tmp_path):
+    text = VALID + 'cutoff: "06:15"\ntimezone: Europe/Berlin\nmax_age_hours: 24\n'
+    config = load_config(write(tmp_path, text))
+    assert (config.cutoff.hour, config.cutoff.minute) == (6, 15)
+    assert config.tz.key == "Europe/Berlin"
+    assert config.max_age_hours == 24
+
+
+@pytest.mark.parametrize(
+    ("extra", "message"),
+    [
+        ("timezone: Mars/Olympus\n", "unknown timezone"),
+        ('cutoff: "25:00"\n', "cutoff"),
+        ("max_age_hours: 0\n", "max_age_hours"),
+    ],
+)
+def test_bad_cutoff_settings(tmp_path, extra, message):
+    with pytest.raises(ConfigError, match=message):
+        load_config(write(tmp_path, VALID + extra))
