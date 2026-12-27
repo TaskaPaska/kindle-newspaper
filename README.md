@@ -37,6 +37,10 @@ Fetches the feeds, downloads each new article page and keeps only the main text
 (trafilatura, no menus, ads or comments). If a page can't be read, the feed summary
 is used when it's long enough. Prints new articles per category and what was skipped.
 
+Reddit feed entries point to the comment thread. For link posts the article the
+post links to is downloaded instead, and the thread is kept as `discussion_url`.
+Self-posts, and images or videos hosted on Reddit, keep the thread URL.
+
 `data/kindle.db` (SQLite) remembers delivered articles by normalized URL and by a
 hash of the text, so the same story never shows up twice, even under another URL.
 `collect` only reads it: articles are marked as delivered once an issue is sent.
