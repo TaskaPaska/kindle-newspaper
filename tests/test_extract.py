@@ -115,3 +115,23 @@ def test_collect_does_not_mark_seen(store):
     web = FakeWeb({"https://news.example/pg19": ARTICLE})
     collect([entry("https://news.example/pg19")], store, get=web)
     assert store.count() == 0
+
+
+def test_reddit_link_post_downloads_the_article_not_the_thread(store):
+    thread = "https://www.reddit.com/r/programming/comments/aaa111/link_post/"
+    reddit = Entry(
+        title="Postgres 19",
+        url="https://news.example/pg19",
+        category="tech",
+        source="r/programming",
+        published=None,
+        summary="",
+        discussion_url=thread,
+    )
+    blog = entry("https://news.example/pg19/?utm_source=rss")
+    web = FakeWeb({"https://news.example/pg19": ARTICLE})
+    result = collect([reddit, blog], store, get=web)
+    assert web.requested == ["https://news.example/pg19"]
+    assert [a.entry.discussion_url for a in result.articles] == [thread]
+    # Same article posted on Reddit and in a blog feed shows up once.
+    assert result.skipped[DUPLICATE] == 1
