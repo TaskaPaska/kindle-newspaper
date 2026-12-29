@@ -1,0 +1,104 @@
+# Calm filter rules. Edit freely; every run reads this file.
+#
+# Each entry is a regular expression, matched case-insensitively on whole words
+# (so "rape" never matches "grape"). Use [0-9]+ for numbers.
+#
+# strict: always applied, whatever backend is set in CALM_BACKEND.
+# soft:   used by the "keywords" backend (the default). A local model or LLM
+#         backend would replace this part and keep strict.
+#
+# An article is dropped when a rule matches its title, or when its text has at
+# least `text_hits` matches (one passing mention in a long article stays).
+# Dropped titles go to data/dropped.log: check it to tune these lists.
+
+text_hits:
+  strict: 2
+  soft: 3
+
+# Phrases removed before matching, so they never cause a drop.
+allow:
+  - kill switch
+  - killer (feature|app|apps|features)
+  - killing it
+  - killing floor
+  - murder mystery
+  - (process|job|task|app|tab) (was |got |gets )?killed
+  - kill (the |a )?(process|job|task|app|tab)
+
+strict:
+  mass-violence:
+    - mass shootings?
+    - school shootings?
+    - massacres?
+    - gunm[ae]n
+    - opened fire
+    - terror(ist)? attacks?
+    - (suicide )?bombings?
+    - suicide bombers?
+    - genocide
+    - death toll
+  assault:
+    - sexual(ly)? assault(ed|s)?
+    - assaulted
+    - rap(e|ed|es|ing|ist)
+    - molest(ed|ation|ing)?
+    - stabb(ed|ing|ings)
+    - beaten to death
+    - domestic violence
+    - child abuse
+    - kidnapp(ed|ing)
+    - abducted
+  killing:
+    - murder(ed|s|er|ers)?
+    - homicides?
+    - manslaughter
+    - slain
+    - shot dead
+    - found dead
+    - (was|were|been|being|is|are) (shot|stabbed|killed|murdered)
+    - killed (at least )?[0-9]+
+    - "[0-9]+ (people )?(killed|dead)"
+    - (man|woman|men|women|boy|girl|child|children|teen|teens|teenager|people|baby|officer|officers|police|family) (was |were )?killed
+    - killed (his|her|their|a|an)
+    - fatal(ly)? (shot|shooting|stabbed|stabbing)
+  tragedy:
+    - tragedy
+    - tragic(ally)?
+    - (plane|train|bus|car) crash(es)?
+    - deadly (fire|crash|blast|explosion|collapse|flood|floods|storm|earthquake|attack)
+    - drown(ed|ing|s)
+    - suicide
+    - died (after|from|in a|in an)
+    - killed in (a|an|the)
+    - mourn(s|ing|ers)?
+  animal-cruelty:
+    - animal (cruelty|abuse)
+    - (dogs?|cats?|puppies|kittens|animals?|horses?|strays?) (were |was |are |being )?(poisoned|killed|tortured|abused|shot|beaten|slaughtered|culled)
+    - (poisoned|killed|tortured|abused|shot|beat) (stray )?(dogs|cats|puppies|kittens|animals|strays)
+    - dog killings?
+    - culling of
+
+soft:
+  war:
+    - war (in|on|with|crimes?|zone)
+    - civil war
+    - "war:"
+    - war-torn
+    - wartime
+    - front ?lines?
+    - troops
+    - ceasefire
+    - airstrikes?
+    - air strikes?
+    - missile (strike|strikes|attack|attacks)
+    - shelling
+    - invasion
+    - hostages?
+    - casualties
+  harm:
+    - overdose[sd]?
+    - self-harm
+    - terminally ill
+    - famine
+    - police brutality
+    - fatalit(y|ies)
