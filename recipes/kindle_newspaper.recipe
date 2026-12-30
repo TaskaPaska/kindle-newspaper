@@ -1,0 +1,84 @@
+#!/usr/bin/env python
+# Calibre recipe for the daily issue. Nothing is downloaded here: the issue folder
+# (issue.json + one HTML file per article) is written by `kindle-newspaper` first,
+# and its path comes in the KINDLE_NEWSPAPER_ISSUE env var.
+#
+#   KINDLE_NEWSPAPER_ISSUE=out/issue ebook-convert recipes/kindle_newspaper.recipe out/paper.epub
+#
+# Calibre runs this file with its own Python: only the standard library and calibre.
+
+import json
+import os
+from datetime import datetime
+
+from calibre.utils.date import local_tz
+from calibre.web.feeds.news import BasicNewsRecipe
+
+
+def _issue():
+    folder = os.environ.get('KINDLE_NEWSPAPER_ISSUE')
+    if not folder:
+        raise ValueError('set KINDLE_NEWSPAPER_ISSUE to the issue folder')
+    with open(os.path.join(folder, 'issue.json'), encoding='utf-8') as f:
+        return folder, json.load(f)
+
+
+class KindleNewspaper(BasicNewsRecipe):
+    title = 'Morning Paper'
+    description = 'A calm daily digest'
+    language = 'en'
+    publication_type = 'newspaper'
+    encoding = 'utf-8'
+    no_stylesheets = True
+    remove_javascript = True
+    auto_cleanup = False
+    recursions = 0
+    simultaneous_downloads = 1
+    delay = 0
+    timeout = 30
+    oldest_article = 365
+    max_articles_per_feed = 1000
+    # Articles are local files, so the "obfuscated" path hands Calibre the file directly.
+    articles_are_obfuscated = True
+    timefmt = ' [%a, %d %b %Y]'
+    extra_css = '''
+        body { font-family: serif; line-height: 1.45; }
+        h1 { font-size: 1.5em; margin-bottom: 0.2em; }
+        .byline { font-size: 0.85em; font-style: italic; margin-top: 0; }
+        .source { font-size: 0.75em; margin-top: 2em; word-break: break-all; }
+        p { margin: 0 0 0.7em 0; text-indent: 0; }
+    '''
+
+    def parse_index(self):
+        folder, issue = _issue()
+        self.title = issue.get('title') or self.title
+        index = []
+        for section in issue['sections']:
+            articles = [
+                {
+                    'title': a['title'],
+                    # file:// also stops Calibre adding a "downloaded from" footer.
+                    'url': 'file://' + os.path.join(folder, a['file']),
+                    'description': a.get('description', ''),
+                    'date': '',
+                }
+                for a in section['articles']
+            ]
+            if articles:
+                index.append((section['title'], articles))
+        if not index:
+            raise ValueError('the issue has no articles')
+        return index
+
+    def publication_date(self):
+        # The Kindle shows this date next to the title in the periodicals list.
+        _, issue = _issue()
+        day = datetime.strptime(issue['date'], '%Y-%m-%d')
+        return day.replace(hour=6, tzinfo=local_tz)
+
+    def get_obfuscated_article(self, url):
+        # url is the local article file from parse_index(). Return its bytes, not the
+        # path: Calibre deletes a returned path after reading it. Keeping the file://
+        # url also stops Calibre adding a "downloaded from <path>" footer.
+        with open(url[len('file://') :], 'rb') as f:
+            return {'data': f.read(), 'url': url}

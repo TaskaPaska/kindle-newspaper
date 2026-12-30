@@ -1,0 +1,49 @@
+{
+  "title": "Morning Paper (sample)",
+  "date": "2026-12-30",
+  "sections": [
+    {
+      "title": "Software development",
+      "articles": [
+        {
+          "title": "A gentle guide to reading stack traces",
+          "file": "articles/001.html",
+          "url": "https://example.com/software-dev/a-gentle-guide-to-reading-stack-traces",
+          "source": "Sample blog",
+          "description": "Stack traces look scary but read top to bottom they tell a short story. Paragraph 1 continues with a few calm sentences so the page has some length to it, and…"
+        },
+        {
+          "title": "Why small pull requests get reviewed faster",
+          "file": "articles/002.html",
+          "url": "https://example.com/software-dev/why-small-pull-requests-get-reviewed-faster",
+          "source": "Sample blog",
+          "description": "Reviewers have limited attention. Paragraph 1 continues with a few calm sentences so the page has some length to it, and the layout can be judged on the…"
+        }
+      ]
+    },
+    {
+      "title": "Technology",
+      "articles": [
+        {
+          "title": "E-ink screens keep getting better",
+          "file": "articles/003.html",
+          "url": "https://example.com/technology/e-ink-screens-keep-getting-better",
+          "source": "Sample tech site",
+          "description": "Refresh rates and contrast have improved a lot. Paragraph 1 continues with a few calm sentences so the page has some length to it, and the layout can be judged…"
+        }
+      ]
+    },
+    {
+      "title": "Economics",
+      "articles": [
+        {
+          "title": "What a price index actually measures",
+          "file": "articles/004.html",
+          "url": "https://example.com/economics/what-a-price-index-actually-measures",
+          "source": "Sample econ site",
+          "description": "A price index tracks a basket of goods over time. Paragraph 1 continues with a few calm sentences so the page has some length to it, and the layout can be…"
+        }
+      ]
+    }
+  ]
+}

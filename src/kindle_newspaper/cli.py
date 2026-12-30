@@ -7,6 +7,7 @@ from pathlib import Path
 
 from kindle_newspaper import __version__
 from kindle_newspaper.config import DEFAULT_FEEDS_PATH, ConfigError, load_config
+from kindle_newspaper.epub import BuildError, build_epub
 from kindle_newspaper.extract import collect
 from kindle_newspaper.fetch import fetch_all
 from kindle_newspaper.store import DEFAULT_DB_PATH, SeenStore
@@ -29,6 +30,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     col.add_argument("--feeds", type=Path, default=DEFAULT_FEEDS_PATH, help="path to feeds.yaml")
     col.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="path to the SQLite db")
+
+    epub = sub.add_parser("build-epub", help="Turn an issue folder into an EPUB with Calibre")
+    epub.add_argument("issue", type=Path, help="issue folder (with issue.json)")
+    epub.add_argument(
+        "-o", "--output", type=Path, default=Path("out/paper.epub"), help="EPUB to write"
+    )
     return parser
 
 
@@ -68,6 +75,16 @@ def cmd_collect(feeds_path: Path, db_path: Path) -> int:
     return 0
 
 
+def cmd_build_epub(issue_dir: Path, output: Path) -> int:
+    try:
+        path = build_epub(issue_dir, output)
+    except BuildError as e:
+        print(e)
+        return 1
+    print(f"wrote {path} ({path.stat().st_size // 1024} KB)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
     parser = build_parser()
@@ -76,6 +93,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_fetch(args.feeds)
     if args.command == "collect":
         return cmd_collect(args.feeds, args.db)
+    if args.command == "build-epub":
+        return cmd_build_epub(args.issue, args.output)
     parser.print_help()
     return 0
 

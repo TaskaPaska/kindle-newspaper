@@ -16,3 +16,15 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
+
+  epub:
+    # Builds the Docker image and turns the sample issue into an EPUB with Calibre.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t kindle-newspaper .
+      - run: |
+          mkdir -p out
+          docker run --rm -v "$PWD/tests/fixtures/sample_issue:/issue:ro" -v "$PWD/out:/out" \
+            kindle-newspaper build-epub /issue -o /out/sample.epub
+          test -s out/sample.epub
