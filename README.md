@@ -41,6 +41,32 @@ is used when it's long enough. Prints new articles per category and what was ski
 hash of the text, so the same story never shows up twice, even under another URL.
 `collect` only reads it: articles are marked as delivered once an issue is sent.
 
+## EPUB
+
+The issue is built as a Calibre periodical (sections, article list, Kindle
+periodical navigation) with the `kindle_scribe` output profile.
+
+1. `write_issue()` (in `epub.py`) writes an issue folder: `issue.json` (title, date,
+   sections in `feeds.yaml` order) and one HTML file per article.
+2. `recipes/kindle_newspaper.recipe` reads that folder in `parse_index()`. It
+   downloads nothing.
+3. Calibre's `ebook-convert` turns it into the EPUB:
+
+```sh
+uv run kindle-newspaper build-epub tests/fixtures/sample_issue -o out/sample.epub
+```
+
+That needs Calibre (`ebook-convert`) installed. Or use the Docker image, which has it:
+
+```sh
+docker build -t kindle-newspaper .
+docker run --rm -v "$PWD/tests/fixtures/sample_issue:/issue:ro" -v "$PWD/out:/out" \
+  kindle-newspaper build-epub /issue -o /out/sample.epub
+```
+
+`tests/fixtures/sample_issue` is a small made-up issue for checking the layout on
+the Kindle.
+
 ## Checks
 
 ```sh
