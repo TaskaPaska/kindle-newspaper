@@ -41,6 +41,24 @@ is used when it's long enough. Prints new articles per category and what was ski
 hash of the text, so the same story never shows up twice, even under another URL.
 `collect` only reads it: articles are marked as delivered once an issue is sent.
 
+## Send to the Kindle
+
+```sh
+set -a; . ./.env; set +a        # load settings into the shell
+uv run kindle-newspaper send out/paper.epub --dry-run
+uv run kindle-newspaper send out/paper.epub
+```
+
+Emails the EPUB to your Send-to-Kindle address over SMTP (STARTTLS on 587 or
+SSL on 465). Settings come from env vars, see `.env.example`. One-time setup in
+Amazon (Manage Your Content and Devices > Preferences > Personal Document
+Settings): note the Kindle's email and add the sender address to the approved
+list, or Amazon rejects the mail.
+
+`--dry-run` connects to nothing: it checks the file (must be an `.epub` under
+50 MB) and prints who it would send to, or which env vars are missing. It never
+prints the password. Exit code 1 means not ready.
+
 ## Checks
 
 ```sh
